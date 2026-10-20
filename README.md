@@ -201,7 +201,9 @@ BloodCellCounter/
 
 ### Project Page
 
-The project page is deployed automatically to [GitHub Pages](https://usmanssait.github.io/BloodSampleAnalysis/) when changes are pushed to `main`. The deployment workflow is in `.github/workflows/pages.yml`.
+For the first deployment, open the repository's **Settings > Pages** and set **Build and deployment > Source** to **GitHub Actions**. Then run **Publish project page** from the **Actions** tab. After Pages is enabled, pushes to `main` deploy automatically.
+
+The site will be available at [usmanssait.github.io/BloodSampleAnalysis](https://usmanssait.github.io/BloodSampleAnalysis/) after the first successful deployment. The deployment workflow is in `.github/workflows/pages.yml`.
 
 ---
 
