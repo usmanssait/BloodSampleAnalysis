@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5ef">
+  <meta name="description" content="An offline educational computer-vision project for blood smear image analysis.">
+  <title>Blood Cell Counter | Image Analysis Project</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f4f5ef;
+      --ink: #172923;
+      --muted: #5d6e65;
+      --line: #d5ddd4;
+      --green: #1c644d;
+      --lime: #d4ed77;
+      --red: #a23f43;
+      --white: #fffefa;
+      font-family: "Manrope", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; }
+    a { color: inherit; }
+    .shell { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+    .topbar { border-bottom: 1px solid var(--line); }
+    .topbar-inner { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .wordmark { font-size: 13px; font-weight: 700; letter-spacing: 0; text-decoration: none; }
+    .wordmark span { color: var(--green); }
+    nav { display: flex; gap: 24px; font-size: 12px; color: var(--muted); }
+    nav a { text-decoration: none; }
+    nav a:hover { color: var(--green); }
+    .hero { padding: 76px 0 64px; display: grid; grid-template-columns: 0.92fr 1.08fr; align-items: center; gap: 56px; }
+    .eyebrow, .label { font: 500 11px "DM Mono", monospace; letter-spacing: 0; text-transform: uppercase; }
+    .eyebrow { color: var(--green); margin: 0 0 20px; }
+    h1, h2, p { margin-top: 0; }
+    h1 { max-width: 520px; margin-bottom: 18px; font: 500 68px/1.02 "Newsreader", Georgia, serif; letter-spacing: 0; }
+    .lede { max-width: 470px; color: var(--muted); font-size: 15px; line-height: 1.75; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; padding: 0 17px; border: 1px solid var(--green); border-radius: 4px; background: var(--green); color: white; font-size: 12px; font-weight: 700; text-decoration: none; }
+    .button.secondary { background: transparent; color: var(--green); }
+    .button:hover { filter: brightness(1.08); }
+    .preview { position: relative; }
+    .preview img { display: block; width: 100%; height: auto; border: 1px solid #c8d2c9; border-radius: 5px; box-shadow: 0 20px 55px #263d3019; }
+    .preview-note { display: flex; justify-content: space-between; gap: 16px; padding-top: 12px; color: var(--muted); font: 10px "DM Mono", monospace; }
+    .band { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #e9eee5; }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .metric { padding: 24px 28px 24px 0; }
+    .metric + .metric { border-left: 1px solid var(--line); padding-left: 28px; }
+    .metric strong { display: block; margin-bottom: 6px; color: var(--green); font: 500 26px "Newsreader", Georgia, serif; }
+    .metric span { color: var(--muted); font-size: 11px; }
+    .section { padding: 70px 0; }
+    .section-heading { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: 34px; margin-bottom: 30px; }
+    .section-heading h2 { margin: 0; font: 500 34px/1.1 "Newsreader", Georgia, serif; letter-spacing: 0; }
+    .section-heading p { max-width: 510px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+    .step { padding: 22px 22px 0 0; }
+    .step + .step { border-left: 1px solid var(--line); padding-left: 22px; }
+    .step .label { color: var(--red); }
+    .step h3 { margin: 14px 0 8px; font-size: 14px; }
+    .step p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .try { display: grid; grid-template-columns: 0.78fr 1.22fr; gap: 42px; align-items: start; padding: 30px; border: 1px solid var(--line); border-radius: 5px; background: var(--white); }
+    .try h2 { margin: 0 0 10px; font: 500 30px/1.1 "Newsreader", Georgia, serif; letter-spacing: 0; }
+    .try p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    pre { overflow-x: auto; margin: 0; padding: 18px; border-radius: 4px; background: #172923; color: #e8f1dd; font: 11px/1.9 "DM Mono", monospace; }
+    .notice { display: flex; gap: 16px; align-items: start; padding: 20px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; line-height: 1.7; }
+    .notice strong { min-width: 116px; color: var(--red); font: 500 10px "DM Mono", monospace; text-transform: uppercase; }
+    footer { border-top: 1px solid var(--line); }
+    .footer-inner { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--muted); font-size: 10px; }
+    footer a { color: var(--green); }
+
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 32px, 560px); }
+      .topbar-inner { min-height: 58px; }
+      nav { gap: 14px; font-size: 10px; }
+      .hero { grid-template-columns: 1fr; gap: 32px; padding: 54px 0 42px; }
+      h1 { max-width: 440px; font-size: 52px; }
+      .metrics { grid-template-columns: 1fr; }
+      .metric, .metric + .metric { padding: 15px 0; border-left: 0; }
+      .metric + .metric { border-top: 1px solid var(--line); }
+      .section { padding: 48px 0; }
+      .section-heading, .steps, .try { grid-template-columns: 1fr; gap: 20px; }
+      .step, .step + .step { padding: 18px 0; border-left: 0; border-top: 1px solid var(--line); }
+      .try { padding: 22px; }
+      .notice { display: block; }
+      .notice strong { display: block; margin-bottom: 8px; }
+      .footer-inner { padding: 16px 0; align-items: flex-start; flex-direction: column; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="wordmark" href="#top">BLOOD CELL <span>/</span> COUNTER</a>
+      <nav aria-label="Main navigation">
+        <a href="#pipeline">Pipeline</a>
+        <a href="#try-it">Quick start</a>
+        <a href="https://github.com/usmanssait/BloodSampleAnalysis">Source</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="shell hero">
+      <div>
+        <p class="eyebrow">Image &amp; Video Processing · Offline Python Project</p>
+        <h1>Microscopic Blood Cell Counter</h1>
+        <p class="lede">An educational computer-vision application for inspecting blood-smear images, separating touching cells, and exporting measurable morphology features.</p>
+        <div class="actions">
+          <a class="button" href="https://github.com/usmanssait/BloodSampleAnalysis">View source repository</a>
+          <a class="button secondary" href="https://github.com/usmanssait/BloodSampleAnalysis#installation--quick-start-guide">Read documentation</a>
+        </div>
+      </div>
+      <figure class="preview">
+        <img src="app-screenshot.png" alt="Blood Cell Counter desktop application showing a microscope sample and detected cell results">
+        <figcaption class="preview-note"><span>DESKTOP APPLICATION</span><span>PYTHON · OPENCV · PYQT5</span></figcaption>
+      </figure>
+    </section>
+
+    <div class="band">
+      <div class="shell metrics" aria-label="Project capabilities">
+        <div class="metric"><strong>7 stages</strong><span>From image enhancement to morphology overlay</span></div>
+        <div class="metric"><strong>Offline</strong><span>Local processing with no cloud inference</span></div>
+        <div class="metric"><strong>GUI + CLI</strong><span>Desktop inspection or repeatable batch runs</span></div>
+      </div>
+    </div>
+
+    <section class="shell section" id="pipeline">
+      <div class="section-heading">
+        <h2>From smear to report</h2>
+        <p>The pipeline enhances contrast, segments foreground regions, separates touching cells with watershed markers, and records geometric and color descriptors for each detected region.</p>
+      </div>
+      <div class="steps">
+        <article class="step"><span class="label">01 / Prepare</span><h3>Enhance the image</h3><p>Color transforms, illumination compensation, CLAHE, and Gaussian smoothing prepare the input.</p></article>
+        <article class="step"><span class="label">02 / Segment</span><h3>Find cell regions</h3><p>Thresholding, morphology, and distance-guided watershed help separate connected regions.</p></article>
+        <article class="step"><span class="label">03 / Measure</span><h3>Export features</h3><p>Rule-based labels, annotated overlays, per-cell CSV data, summary tables, and histograms.</p></article>
+      </div>
+    </section>
+
+    <section class="shell section" id="try-it">
+      <div class="try">
+        <div><p class="eyebrow">QUICK START</p><h2>Run the bundled sample</h2><p>Install the Python dependencies, then process the included demo smear from the command line.</p></div>
+        <pre><code>python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python main.py --cli --image data/sample.jpg --output results/demo</code></pre>
+      </div>
+    </section>
+
+    <section class="shell notice" aria-label="Academic disclaimer">
+      <strong>Academic use only</strong>
+      <span>This project is an educational image-analysis tool, not a clinical diagnostic device. Its morphology labels are visual candidates and must not be used to diagnose disease or guide treatment.</span>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <span>Microscopic Blood Cell Counter &amp; Anomaly Detector</span>
+      <span><a href="https://github.com/usmanssait/BloodSampleAnalysis">Source on GitHub</a> · K. J. Somaiya Institute of Technology</span>
+    </div>
+  </footer>
+</body>
+</html>
