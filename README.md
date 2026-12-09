@@ -181,7 +181,11 @@ BloodCellCounter/
 ├── samples/
 │   ├── Clean/                # Microscope image samples
 │   └── sample*.jpg           # Additional sample images
-├── docs/index.html           # GitHub Pages project site
+├── docs/                     # Interactive GitHub Pages web demo (client-side CV)
+│   ├── index.html
+│   ├── styles.css
+│   ├── app.js
+│   └── cv-worker.js
 ├── .github/workflows/        # Automated GitHub Pages deployment
 ├── .gitignore
 ├── classification.py        # Rule-based cell classification
@@ -199,11 +203,11 @@ BloodCellCounter/
 
 ![Blood Cell Counter application screenshot](redesigned_ui.png)
 
-### Project Page
+### Interactive Web Demo & Project Page
 
-For the first deployment, open the repository's **Settings > Pages** and set **Build and deployment > Source** to **GitHub Actions**. Then run **Publish project page** from the **Actions** tab. After Pages is enabled, pushes to `main` deploy automatically.
+A live browser-based prototype of the full 7-stage blood cell counter and anomaly detector is hosted on GitHub Pages at [usmanssait.github.io/BloodSampleAnalysis](https://usmanssait.github.io/BloodSampleAnalysis/). It runs 100% client-side in a Web Worker (zero server uploads) with bundled microscope smears, custom image upload, interactive cell inspection, 7-stage pipeline previews, histograms, and CSV/PNG export, alongside download and quick-start instructions for the local PyQt5 desktop & CLI app.
 
-The site will be available at [usmanssait.github.io/BloodSampleAnalysis](https://usmanssait.github.io/BloodSampleAnalysis/) after the first successful deployment. The deployment workflow is in `.github/workflows/pages.yml`.
+For the first deployment, open the repository's **Settings > Pages** and set **Build and deployment > Source** to **GitHub Actions**. Then run **Publish project page** from the **Actions** tab. After Pages is enabled, pushes to `main` deploy automatically via `.github/workflows/pages.yml`.
 
 ---
 

@@ -4,166 +4,347 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f5ef">
-  <meta name="description" content="An offline educational computer-vision project for blood smear image analysis.">
-  <title>Blood Cell Counter | Image Analysis Project</title>
+  <meta name="description" content="Interactive browser-based Microscopic Blood Cell Counter & Anomaly Detector with 7-stage computer-vision pipeline, plus offline PyQt5 desktop and CLI application.">
+  <title>Blood Cell Counter | Interactive Microscopy Analyzer &amp; Local App</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      color-scheme: light;
-      --paper: #f4f5ef;
-      --ink: #172923;
-      --muted: #5d6e65;
-      --line: #d5ddd4;
-      --green: #1c644d;
-      --lime: #d4ed77;
-      --red: #a23f43;
-      --white: #fffefa;
-      font-family: "Manrope", sans-serif;
-      background: var(--paper);
-      color: var(--ink);
-    }
-
-    * { box-sizing: border-box; }
-    body { margin: 0; min-width: 320px; }
-    a { color: inherit; }
-    .shell { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
-    .topbar { border-bottom: 1px solid var(--line); }
-    .topbar-inner { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .wordmark { font-size: 13px; font-weight: 700; letter-spacing: 0; text-decoration: none; }
-    .wordmark span { color: var(--green); }
-    nav { display: flex; gap: 24px; font-size: 12px; color: var(--muted); }
-    nav a { text-decoration: none; }
-    nav a:hover { color: var(--green); }
-    .hero { padding: 76px 0 64px; display: grid; grid-template-columns: 0.92fr 1.08fr; align-items: center; gap: 56px; }
-    .eyebrow, .label { font: 500 11px "DM Mono", monospace; letter-spacing: 0; text-transform: uppercase; }
-    .eyebrow { color: var(--green); margin: 0 0 20px; }
-    h1, h2, p { margin-top: 0; }
-    h1 { max-width: 520px; margin-bottom: 18px; font: 500 68px/1.02 "Newsreader", Georgia, serif; letter-spacing: 0; }
-    .lede { max-width: 470px; color: var(--muted); font-size: 15px; line-height: 1.75; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-    .button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; padding: 0 17px; border: 1px solid var(--green); border-radius: 4px; background: var(--green); color: white; font-size: 12px; font-weight: 700; text-decoration: none; }
-    .button.secondary { background: transparent; color: var(--green); }
-    .button:hover { filter: brightness(1.08); }
-    .preview { position: relative; }
-    .preview img { display: block; width: 100%; height: auto; border: 1px solid #c8d2c9; border-radius: 5px; box-shadow: 0 20px 55px #263d3019; }
-    .preview-note { display: flex; justify-content: space-between; gap: 16px; padding-top: 12px; color: var(--muted); font: 10px "DM Mono", monospace; }
-    .band { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #e9eee5; }
-    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); }
-    .metric { padding: 24px 28px 24px 0; }
-    .metric + .metric { border-left: 1px solid var(--line); padding-left: 28px; }
-    .metric strong { display: block; margin-bottom: 6px; color: var(--green); font: 500 26px "Newsreader", Georgia, serif; }
-    .metric span { color: var(--muted); font-size: 11px; }
-    .section { padding: 70px 0; }
-    .section-heading { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: 34px; margin-bottom: 30px; }
-    .section-heading h2 { margin: 0; font: 500 34px/1.1 "Newsreader", Georgia, serif; letter-spacing: 0; }
-    .section-heading p { max-width: 510px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
-    .steps { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
-    .step { padding: 22px 22px 0 0; }
-    .step + .step { border-left: 1px solid var(--line); padding-left: 22px; }
-    .step .label { color: var(--red); }
-    .step h3 { margin: 14px 0 8px; font-size: 14px; }
-    .step p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
-    .try { display: grid; grid-template-columns: 0.78fr 1.22fr; gap: 42px; align-items: start; padding: 30px; border: 1px solid var(--line); border-radius: 5px; background: var(--white); }
-    .try h2 { margin: 0 0 10px; font: 500 30px/1.1 "Newsreader", Georgia, serif; letter-spacing: 0; }
-    .try p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
-    pre { overflow-x: auto; margin: 0; padding: 18px; border-radius: 4px; background: #172923; color: #e8f1dd; font: 11px/1.9 "DM Mono", monospace; }
-    .notice { display: flex; gap: 16px; align-items: start; padding: 20px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; line-height: 1.7; }
-    .notice strong { min-width: 116px; color: var(--red); font: 500 10px "DM Mono", monospace; text-transform: uppercase; }
-    footer { border-top: 1px solid var(--line); }
-    .footer-inner { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--muted); font-size: 10px; }
-    footer a { color: var(--green); }
-
-    @media (max-width: 760px) {
-      .shell { width: min(100% - 32px, 560px); }
-      .topbar-inner { min-height: 58px; }
-      nav { gap: 14px; font-size: 10px; }
-      .hero { grid-template-columns: 1fr; gap: 32px; padding: 54px 0 42px; }
-      h1 { max-width: 440px; font-size: 52px; }
-      .metrics { grid-template-columns: 1fr; }
-      .metric, .metric + .metric { padding: 15px 0; border-left: 0; }
-      .metric + .metric { border-top: 1px solid var(--line); }
-      .section { padding: 48px 0; }
-      .section-heading, .steps, .try { grid-template-columns: 1fr; gap: 20px; }
-      .step, .step + .step { padding: 18px 0; border-left: 0; border-top: 1px solid var(--line); }
-      .try { padding: 22px; }
-      .notice { display: block; }
-      .notice strong { display: block; margin-bottom: 8px; }
-      .footer-inner { padding: 16px 0; align-items: flex-start; flex-direction: column; justify-content: center; }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="topbar">
     <div class="shell topbar-inner">
-      <a class="wordmark" href="#top">BLOOD CELL <span>/</span> COUNTER</a>
-      <nav aria-label="Main navigation">
-        <a href="#pipeline">Pipeline</a>
-        <a href="#try-it">Quick start</a>
-        <a href="https://github.com/usmanssait/BloodSampleAnalysis">Source</a>
-      </nav>
+      <a class="wordmark" href="#top"><span class="dot" aria-hidden="true"></span>BLOOD CELL <span>/</span> COUNTER</a>
+      <div class="nav-wrap">
+        <nav aria-label="Main navigation">
+          <a href="#workbench">Live Demo</a>
+          <a href="#pipeline">7-Stage Pipeline</a>
+          <a href="#local-app">Local App</a>
+          <a href="https://github.com/usmanssait/BloodSampleAnalysis" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+        <span class="status-pill" title="All image processing runs locally inside your browser Web Worker">Client-Side CV · Zero Upload</span>
+      </div>
     </div>
   </header>
 
   <main id="top">
     <section class="shell hero">
       <div>
-        <p class="eyebrow">Image &amp; Video Processing · Offline Python Project</p>
-        <h1>Microscopic Blood Cell Counter</h1>
-        <p class="lede">An educational computer-vision application for inspecting blood-smear images, separating touching cells, and exporting measurable morphology features.</p>
+        <p class="eyebrow">Digital Hematology · Image &amp; Video Processing Prototype</p>
+        <h1>Microscopic Blood Cell Counter &amp; Analyzer</h1>
+        <p class="lede">Inspect peripheral blood smears directly in your browser using the full 7-stage watershed and morphology pipeline, or run the offline Python PyQt5 desktop and CLI suite locally for video streams and batch folders.</p>
+      </div>
+      <div class="hero-meta">
         <div class="actions">
-          <a class="button" href="https://github.com/usmanssait/BloodSampleAnalysis">View source repository</a>
-          <a class="button secondary" href="https://github.com/usmanssait/BloodSampleAnalysis#installation--quick-start-guide">Read documentation</a>
+          <a class="button" href="#workbench">Open Live Analyzer</a>
+          <a class="button secondary" href="#local-app">Get Local Python App</a>
+        </div>
+        <div class="hero-badges">
+          <span>7-Stage Pipeline</span>
+          <span>Marker Watershed</span>
+          <span>CSV &amp; PNG Export</span>
         </div>
       </div>
-      <figure class="preview">
-        <img src="app-screenshot.png" alt="Blood Cell Counter desktop application showing a microscope sample and detected cell results">
-        <figcaption class="preview-note"><span>DESKTOP APPLICATION</span><span>PYTHON · OPENCV · PYQT5</span></figcaption>
-      </figure>
     </section>
 
-    <div class="band">
-      <div class="shell metrics" aria-label="Project capabilities">
-        <div class="metric"><strong>7 stages</strong><span>From image enhancement to morphology overlay</span></div>
-        <div class="metric"><strong>Offline</strong><span>Local processing with no cloud inference</span></div>
-        <div class="metric"><strong>GUI + CLI</strong><span>Desktop inspection or repeatable batch runs</span></div>
-      </div>
-    </div>
+    <!-- INTERACTIVE BLOOD CELL COUNTER WORKBENCH -->
+    <section class="shell workbench-section" id="workbench" aria-label="Interactive Blood Cell Analyzer">
+      <div class="workbench">
+        <!-- Toolbar -->
+        <div class="wb-toolbar">
+          <div class="wb-group">
+            <div class="select-wrap">
+              <label for="sampleSelect">Sample</label>
+              <select id="sampleSelect" aria-label="Select bundled blood smear sample"></select>
+            </div>
+            <label class="upload-label" title="Upload a local microscope image (processed strictly in your browser)">
+              <span>Upload Smear Image</span>
+              <input id="fileInput" type="file" accept="image/png,image/jpeg,image/bmp,image/webp">
+            </label>
+          </div>
+          <div class="wb-group">
+            <button id="exportCellsBtn" class="button ghost" type="button">Export cell_results.csv</button>
+            <button id="exportSummaryBtn" class="button ghost" type="button">Export summary.csv</button>
+            <button id="exportPngBtn" class="button ghost" type="button">Download Overlay PNG</button>
+          </div>
+        </div>
 
+        <!-- Pipeline Controls -->
+        <div class="wb-params">
+          <div class="param-list">
+            <div class="param-item">
+              <label for="clipSlider">CLAHE Contrast</label>
+              <input id="clipSlider" type="range" min="1.0" max="4.0" step="0.1" value="2.0">
+              <span id="clipVal" class="param-val">2.00</span>
+            </div>
+            <div class="param-item">
+              <label for="peakSlider">Peak Ratio</label>
+              <input id="peakSlider" type="range" min="0.35" max="0.75" step="0.01" value="0.52">
+              <span id="peakVal" class="param-val">0.52</span>
+            </div>
+            <div class="param-item">
+              <label for="threshSelect">Threshold</label>
+              <select id="threshSelect">
+                <option value="otsu" selected>Otsu + Triangle</option>
+                <option value="adaptive">Adaptive Gaussian</option>
+              </select>
+            </div>
+            <button id="rerunBtn" class="button ghost" type="button">Re-run</button>
+            <button id="resetBtn" class="button ghost" type="button">Reset</button>
+          </div>
+          <div id="runStatus" class="run-status">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="runStatusText">Initializing client-side CV worker...</span>
+          </div>
+        </div>
+
+        <!-- 5 Quantitative KPI Cards -->
+        <div class="kpi-grid" aria-label="Detected cell counts">
+          <div class="kpi-card">
+            <div class="kpi-title">Total Cells</div>
+            <div class="kpi-value"><span id="kpiTotal">—</span> <span id="kpiTotalSub" class="kpi-sub"></span></div>
+          </div>
+          <div class="kpi-card normal">
+            <div class="kpi-title">Normal RBC</div>
+            <div class="kpi-value"><span id="kpiNormal">—</span> <span id="kpiNormalPct" class="kpi-sub"></span></div>
+          </div>
+          <div class="kpi-card abnormal">
+            <div class="kpi-title">Abnormal RBC</div>
+            <div class="kpi-value"><span id="kpiAbnormal">—</span> <span id="kpiAbnormalPct" class="kpi-sub"></span></div>
+          </div>
+          <div class="kpi-card wbc">
+            <div class="kpi-title">WBC (Leukocyte)</div>
+            <div class="kpi-value"><span id="kpiWbc">—</span> <span id="kpiWbcPct" class="kpi-sub"></span></div>
+          </div>
+          <div class="kpi-card platelet">
+            <div class="kpi-title">Platelets</div>
+            <div class="kpi-value"><span id="kpiPlatelet">—</span> <span id="kpiPlateletPct" class="kpi-sub"></span></div>
+          </div>
+        </div>
+
+        <!-- Main Split Workspace -->
+        <div class="wb-main">
+          <!-- Left: Interactive Canvas Viewport -->
+          <div class="viewport-pane">
+            <div class="pane-header">
+              <div class="seg-tabs" role="tablist" aria-label="Viewport mode">
+                <button class="seg-tab active" type="button" data-view="7_overlay">Detection Overlay</button>
+                <button class="seg-tab" type="button" data-view="1_original">Original Smear</button>
+                <button class="seg-tab" type="button" data-view="5_distance">Distance Relief</button>
+                <button class="seg-tab" type="button" data-view="6_watershed">Watershed</button>
+              </div>
+              <div class="param-item">
+                <label for="zoomSelect">Zoom</label>
+                <select id="zoomSelect">
+                  <option value="fit" selected>Fit</option>
+                  <option value="1">100%</option>
+                  <option value="1.5">150%</option>
+                  <option value="2">200%</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="overlay-controls">
+              <div class="layer-toggles">
+                <label class="layer-toggle"><input type="checkbox" data-class-toggle="Normal RBC" checked><span class="swatch normal"></span>Normal RBC</label>
+                <label class="layer-toggle"><input type="checkbox" data-class-toggle="Abnormal / Irregular RBC" checked><span class="swatch abnormal"></span>Abnormal RBC</label>
+                <label class="layer-toggle"><input type="checkbox" data-class-toggle="WBC" checked><span class="swatch wbc"></span>WBC</label>
+                <label class="layer-toggle"><input type="checkbox" data-class-toggle="Platelet" checked><span class="swatch platelet"></span>Platelet</label>
+              </div>
+              <div class="layer-toggles">
+                <label class="layer-toggle"><input id="toggleContours" type="checkbox" checked>Contours</label>
+                <label class="layer-toggle"><input id="toggleLabels" type="checkbox" checked>Labels</label>
+              </div>
+            </div>
+
+            <div id="canvasFrame" class="canvas-frame" title="Click any cell to inspect, or drop an image file here">
+              <canvas id="mainCanvas"></canvas>
+            </div>
+
+            <div class="stage-banner">
+              <div><strong id="stageBannerTitle">Stage 07 · Classification</strong> — <span id="stageBannerDesc">Final rule-based morphology classification with contours, bounding boxes, and anomaly tags.</span></div>
+            </div>
+          </div>
+
+          <!-- Right: Cell Feature Inspector -->
+          <div class="inspector-pane">
+            <div class="pane-header">
+              <h2 class="pane-title">Cell Feature Inspector</h2>
+              <span id="tableCount" class="kpi-sub">0 cells</span>
+            </div>
+
+            <div class="filter-bar">
+              <div class="filter-pills">
+                <button class="pill active" type="button" data-filter="ALL">All</button>
+                <button class="pill" type="button" data-filter="Abnormal / Irregular RBC">Abnormal</button>
+                <button class="pill" type="button" data-filter="WBC">WBC</button>
+                <button class="pill" type="button" data-filter="Platelet">Platelet</button>
+                <button class="pill" type="button" data-filter="Normal RBC">Normal RBC</button>
+              </div>
+              <input id="searchInput" class="search-input" type="search" placeholder="Search #ID or reason...">
+            </div>
+
+            <div class="table-wrap">
+              <table class="cell-table">
+                <thead>
+                  <tr>
+                    <th data-sort="id">ID</th>
+                    <th data-sort="class">Class</th>
+                    <th data-sort="anomaly">Flag</th>
+                    <th data-sort="anomaly_reason">Reason</th>
+                    <th data-sort="area">Area</th>
+                    <th data-sort="circularity">Circ.</th>
+                    <th data-sort="aspect_ratio">Aspect</th>
+                    <th data-sort="solidity">Solid.</th>
+                  </tr>
+                </thead>
+                <tbody id="cellTableBody"></tbody>
+              </table>
+            </div>
+
+            <div id="detailCard" class="detail-card empty">
+              Click any cell on the detection overlay or select a row above to inspect its crop and morphology features.
+            </div>
+          </div>
+        </div>
+
+        <!-- 7-Stage Filmstrip -->
+        <div class="stages-strip">
+          <div class="stages-header">
+            <h3>7-Stage Digital Image Processing Pipeline</h3>
+            <span>Click any stage card to inspect full resolution in the viewport</span>
+          </div>
+          <div id="stageCards" class="stage-cards"></div>
+        </div>
+
+        <!-- Morphology Distribution Histograms -->
+        <div class="hist-section">
+          <div class="stages-header">
+            <h3>Morphology Distribution Histograms</h3>
+            <span>Live population metrics computed from segmented cell contours</span>
+          </div>
+          <div class="hist-grid">
+            <div class="hist-card">
+              <h4>Cell Area Distribution <span>px²</span></h4>
+              <canvas id="histArea"></canvas>
+            </div>
+            <div class="hist-card">
+              <h4>Circularity (4πA/P²) <span>anomaly &lt; 0.52</span></h4>
+              <canvas id="histCirc"></canvas>
+            </div>
+            <div class="hist-card">
+              <h4>Aspect Ratio <span>anomaly &gt; 1.95</span></h4>
+              <canvas id="histAspect"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIPELINE OVERVIEW -->
     <section class="shell section" id="pipeline">
       <div class="section-heading">
-        <h2>From smear to report</h2>
-        <p>The pipeline enhances contrast, segments foreground regions, separates touching cells with watershed markers, and records geometric and color descriptors for each detected region.</p>
+        <h2>Transparent, verifiable computer vision</h2>
+        <p>Every count in both the browser prototype and the Python desktop app corresponds directly to a segmented pixel basin — zero black-box inference, zero server uploads, and deterministic morphology rules you can audit cell by cell.</p>
       </div>
       <div class="steps">
-        <article class="step"><span class="label">01 / Prepare</span><h3>Enhance the image</h3><p>Color transforms, illumination compensation, CLAHE, and Gaussian smoothing prepare the input.</p></article>
-        <article class="step"><span class="label">02 / Segment</span><h3>Find cell regions</h3><p>Thresholding, morphology, and distance-guided watershed help separate connected regions.</p></article>
-        <article class="step"><span class="label">03 / Measure</span><h3>Export features</h3><p>Rule-based labels, annotated overlays, per-cell CSV data, summary tables, and histograms.</p></article>
+        <article class="step">
+          <span class="label">01 / Enhance</span>
+          <h3>Illumination &amp; CLAHE</h3>
+          <p>Extracts the hemoglobin-absorbing green channel, cancels condenser vignetting via a 41×41 morphological background estimate, and applies localized 8×8 CLAHE + Gaussian smoothing.</p>
+        </article>
+        <article class="step">
+          <span class="label">02 / Separate</span>
+          <h3>Distance-Guided Watershed</h3>
+          <p>Combines Otsu + Triangle thresholding, border-padded central pallor hole filling, exact Euclidean L2 distance relief, multi-scale peak NMS with saddle-valley verification, and marker-controlled watershed.</p>
+        </article>
+        <article class="step">
+          <span class="label">03 / Classify</span>
+          <h3>Morphology &amp; Color Rules</h3>
+          <p>Measures area, circularity, aspect ratio, solidity, HSV saturation, CIE Lab chrominance, and chromatin density to separate Normal RBCs, Abnormal RBC candidates, WBCs, and Platelets.</p>
+        </article>
       </div>
     </section>
 
-    <section class="shell section" id="try-it">
-      <div class="try">
-        <div><p class="eyebrow">QUICK START</p><h2>Run the bundled sample</h2><p>Install the Python dependencies, then process the included demo smear from the command line.</p></div>
-        <pre><code>python -m venv .venv
+    <!-- LOCAL PYTHON DESKTOP & CLI APP -->
+    <section class="shell section" id="local-app">
+      <div class="section-heading">
+        <h2>Run the full local desktop &amp; CLI app</h2>
+        <p>Need real-time microscope video stream inspection, batch folder processing, or optional offline Random Forest training? Clone the repository and launch the PyQt5 + OpenCV application on your machine.</p>
+      </div>
+
+      <div class="local-grid">
+        <figure class="local-preview">
+          <img src="app-screenshot.png" onerror="this.onerror=null;this.src='../redesigned_ui.png';" alt="Blood Cell Counter PyQt5 desktop application showing a microscope sample, cell feature table, and 7-stage pipeline">
+          <figcaption><span>PYQT5 DESKTOP WORKSPACE</span><span>PYTHON · OPENCV · NUMPY · PANDAS</span></figcaption>
+        </figure>
+
+        <div class="local-card">
+          <p class="eyebrow">LOCAL INSTALLATION</p>
+          <h3>Desktop GUI &amp; Headless CLI</h3>
+          <p>Runs 100% offline with standard Python 3.9–3.12 packages. Includes automated unit tests (`test_suite.py`) and synthetic smear generators.</p>
+
+          <div class="compare-list">
+            <div>
+              <strong>Web Demo (Above)</strong>
+              <ul>
+                <li>Instant in-browser analysis</li>
+                <li>Bundled &amp; uploaded images</li>
+                <li>7-stage inspector &amp; histograms</li>
+                <li>CSV &amp; PNG overlay export</li>
+              </ul>
+            </div>
+            <div>
+              <strong>Local Python App</strong>
+              <ul>
+                <li>Everything in Web Demo</li>
+                <li>Live video stream counter</li>
+                <li>Batch directory CLI mode</li>
+                <li>Random Forest model training</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>git clone https://github.com/usmanssait/BloodSampleAnalysis.git
+cd BloodSampleAnalysis
+python -m venv .venv
 .venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python main.py --cli --image data/sample.jpg --output results/demo</code></pre>
+pip install -r requirements.txt</code></pre>
+          </div>
+
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code># Launch the PyQt5 Desktop GUI
+python main.py
+
+# Or run headless CLI on a single smear / batch folder
+python main.py --cli --image data/sample.jpg --save-stages --output results/demo
+python main.py --batch samples/Clean --output results/batch</code></pre>
+          </div>
+
+          <div class="actions">
+            <a class="button" href="https://github.com/usmanssait/BloodSampleAnalysis" target="_blank" rel="noopener">View Source on GitHub</a>
+            <a class="button secondary" href="https://github.com/usmanssait/BloodSampleAnalysis/archive/refs/heads/main.zip">Download ZIP</a>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="shell notice" aria-label="Academic disclaimer">
       <strong>Academic use only</strong>
-      <span>This project is an educational image-analysis tool, not a clinical diagnostic device. Its morphology labels are visual candidates and must not be used to diagnose disease or guide treatment.</span>
+      <span>This project is an educational computer-vision system for morphological feature analysis, not a clinical diagnostic medical device. Detected labels (Normal RBC, Abnormal RBC candidate, WBC, Platelet) are mathematical visual candidates and must not be used to diagnose disease or guide medical treatment.</span>
     </section>
   </main>
 
   <footer>
     <div class="shell footer-inner">
-      <span>Microscopic Blood Cell Counter &amp; Anomaly Detector</span>
-      <span><a href="https://github.com/usmanssait/BloodSampleAnalysis">Source on GitHub</a> · K. J. Somaiya Institute of Technology</span>
+      <span>Microscopic Blood Cell Counter &amp; Anomaly Detector · Usman Sait</span>
+      <span><a href="https://github.com/usmanssait/BloodSampleAnalysis" target="_blank" rel="noopener">GitHub Repository</a> · K. J. Somaiya Institute of Technology</span>
     </div>
   </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>

@@ -26,9 +26,18 @@ jobs:
           enablement: true
       - name: Assemble site
         run: |
-          mkdir -p _site
+          mkdir -p _site/samples
           cp docs/index.html _site/index.html
+          cp docs/styles.css _site/styles.css
+          cp docs/app.js _site/app.js
+          cp docs/cv-worker.js _site/cv-worker.js
           cp redesigned_ui.png _site/app-screenshot.png
+          cp "samples/3666-Normal peripheral blood smear - 1..JPG" _site/samples/normal-peripheral-smear.jpg
+          cp samples/Clean/sample1_giemsa_blood_smear.jpg _site/samples/sample1_giemsa_blood_smear.jpg
+          cp samples/Clean/sample2_overlapping_rbcs.jpg _site/samples/sample2_overlapping_rbcs.jpg
+          cp samples/Clean/sample3_poikilocytosis_anomalies.jpg _site/samples/sample3_poikilocytosis_anomalies.jpg
+          cp samples/Clean/sample4_leukocyte_neutrophils.jpg _site/samples/sample4_leukocyte_neutrophils.jpg
+          cp data/sample.jpg _site/samples/sample.jpg
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
